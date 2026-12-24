@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Gave til Hanne</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Et animeret julegavekort til Hanne, lavet til mobilen. En levende gave driller, en robotkat snurrer et gavehjul fuldt af elendige siddepladser, og til sidst kommer gavebeviset på en ny sofa frem. Papirklip-stil i gylden gul, grøn og pink. Christmas gift card, julekort, digitalt gavekort.">
+<meta name="claude:search" content="Et animeret julegavekort til Hanne, lavet til mobilen. En levende gave driller, robotkatten Mons snurrer et gavehjul fuldt af elendige siddepladser, og til sidst kommer gavebeviset på en ny sofa frem, som Mons lige skal prøve. Papirklip-stil i gylden gul, grøn og pink. Christmas gift card, julekort, digitalt gavekort.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Shrikhand&display=swap">
 <style>
@@ -156,10 +156,13 @@ dl{display:flex;justify-content:center;gap:30px;margin:8px 0 0}dt{font-size:14px
 @media(max-width:350px){#talk{font-size:15px;padding:10px 12px}#stub p{font-size:13px}#card .a,#stub{padding-inline:8px}}
 @media(max-height:560px){#sofa{width:36%;margin:3px auto}#card .y{font-size:14px}dd{font-size:20px}#stub b{font-size:30px}#card .a{padding:16px 10px 6px}dl{margin-top:8px}#again{margin-top:16px}#end{padding-top:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#tunge{transform-origin:50% 0}
+#siger{position:absolute;left:0;top:0;z-index:4;margin:0;width:max-content;max-width:300px;padding:9px 15px;border-radius:18px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;line-height:1.25;text-align:center;opacity:0;pointer-events:none}
+#siger::after{content:"";position:absolute;left:var(--h,50%);top:calc(100% - 1px);margin-left:-9px;border:9px solid transparent;border-top-color:var(--ink);border-bottom:0}
 </style>
 <section id="end" aria-live="polite">
   <div id="row">
-    <button id="bot" type="button" aria-label="Robotkatten – tryk for en hilsen">
+    <button id="bot" type="button" aria-label="Katten Mons – tryk for en hilsen">
     <svg viewBox="0 0 176 250" aria-hidden="true">
       <path id="tail" d="M60 204Q22 212 18 176T34 142" fill="none" stroke="#5d6f8c" stroke-width="14" stroke-linecap="round"/>
       <g id="f1"><path d="M70 208v24" stroke="#7f92b0" stroke-width="16"/><path d="M52 236q0-8 14-8t16 8v12H52z" fill="#fffaf0"/></g>
@@ -173,11 +176,14 @@ dl{display:flex;justify-content:center;gap:30px;margin:8px 0 0}dt{font-size:14px
       <g id="lids" fill="none" stroke="#8ff0cf" stroke-width="6" stroke-linecap="round"><path d="M59 111q8-13 16 0M101 111q8-13 16 0"/></g>
       <path d="M88 136q-6 0-7 4-15 1-15 10 0 7 12 7 7 0 10-4 3 4 10 4 12 0 12-7 0-9-15-10-1-4-7-4z" fill="#fffaf0"/><path d="M82 134h12l-6 7z" fill="#e23d6d"/><path d="M88 141v4M80 147q4 4 8-1 4 5 8 1" fill="none" stroke="#2b1238" stroke-width="2.500" stroke-linecap="round"/>
       <path d="M60 142l-32-6M60 149l-32 3M116 142l32-6M116 149l32 3" stroke="#fffaf0" stroke-width="2.500" stroke-linecap="round"/>
-      <path d="M54 158q34 14 68 0v10q-34 14-68 0z" fill="#e23d6d"/><circle cx="88" cy="174" r="9" fill="#ffc93c"/><path d="M83 176h10M88 176v5" stroke="#9a6a00" stroke-width="2.500" stroke-linecap="round"/>
+      <path d="M54 158q34 14 68 0v10q-34 14-68 0z" fill="#e23d6d"/><circle cx="88" cy="174" r="9" fill="#ffc93c"/><path d="M83.500 178.500v-8l4.500 5 4.500-5v8" fill="none" stroke="#7a5200" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M62 74Q68 30 112 20q14 0 20 16-14-4-18 6l2 30z" fill="#e23d6d"/><path d="M112 20q14 0 20 16-14-4-18 6l2 30H98q0-36 14-52z" fill="#b8264f"/><circle cx="131" cy="39" r="9" fill="#fff"/><rect x="56" y="64" width="66" height="16" rx="8" fill="#fff"/>
+    <g id="glo" opacity="0"><path d="M55 96h66v26H55z" fill="#150a1f"/><g fill="#8ff0cf"><circle cx="67" cy="108" r="10"/><circle cx="109" cy="108" r="10"/></g><g id="pupil" fill="#150a1f"><circle cx="67" cy="108" r="5"/><circle cx="109" cy="108" r="5"/></g></g>
+      <g id="slik" opacity="0"><path id="tunge" d="M82 150h12v11q0 7-6 7t-6-7z" fill="#ff6f91"/><path d="M124 186Q136 172 116 164" fill="none" stroke="#5d6f8c" stroke-width="14" stroke-linecap="round"/><circle cx="108" cy="161" r="12" fill="#fffaf0"/><g fill="#ff9db4"><circle cx="106" cy="163" r="4"/><circle cx="101" cy="156" r="2.200"/><circle cx="108" cy="154" r="2.200"/><circle cx="115" cy="157" r="2.200"/></g></g>
     </svg></button>
     <p id="talk"></p>
   </div>
+  <p id="siger"></p>
   <article id="card">
     <div class="a">
       <h2>Gavekort til en ny</h2>
@@ -311,7 +317,7 @@ async function wheelShow(){
   await an($('hjul'),[{transform:'translateY(60vh) scale(.05) rotate(-500deg)'},{transform:'scale(1.08) rotate(8deg)',offset:.75},{transform:'none'}],1200);
   $('bot').style.opacity=1;tone(700,0,.5,'square',.08,180);
   await an($('bot'),[{transform:'translateY(-100vh) rotate(-30deg)'},{transform:'none',offset:.65,easing:'ease-out'},{transform:'translateY(-20px)',offset:.82,easing:'ease-in'},{transform:'none'}],850,{easing:'ease-in'});
-  await line('Mjav! Du troede da ikke, du slap så let?',2300);
+  await line('Mjav! Jeg er Mons. Så let slipper du ikke!',2300);
   chat('Drej gavehjulet. Jeg lover ikke at røre det.');
   await press();await spin(1800-207);sad();await wait(2600);
   await line('Tillykke! Den har kun væltet to gæster.',2900);
@@ -334,6 +340,36 @@ async function wheelShow(){
   chat('Din rigtige gave er … ikke til mig?');for(let i=0;i<34;i++)tone(150+i*3,i*.055,.05,'triangle',.05+i*.007);
   await wait(1950);wheeling=false;
 }
+// Mons prøver sofaen: hopper ned i den, slikker sig, opdager skiltet og hopper ned igen
+async function sofatur(){
+  wheeling=true;const bot=$('bot'),E=$('end').getBoundingClientRect(),b=bot.getBoundingClientRect(),f=$('sofa').getBoundingClientRect(),g=$('again').getBoundingClientRect(),c=$('card').getBoundingClientRect(),o={fill:'forwards'};
+  const spot=(x,bottom,k)=>({x,bottom,k,t:(dy=0,r=0,sx=1,sy=1)=>`translate(${x-b.left-b.width/2}px,${bottom-b.top-b.height/2-b.height*k*sy/2+dy}px) rotate(${r}deg) scale(${k*sx},${k*sy})`});
+  const sofa=spot(f.left+f.width*.37,f.top+f.height*.83,Math.min(1,f.height*1.55/b.height)),gulv=spot(c.left+c.width*.36,g.bottom+4,.92);
+  const sig=(txt,p)=>{const q=$('siger');q.textContent=txt;const w=q.offsetWidth,h=q.offsetHeight,x=Math.min(Math.max(p.x-E.left-w/2,8),E.width-w-8),y=p.bottom-E.top-b.height*p.k-h-12;q.style.left=x+'px';q.style.top=y+'px';q.style.setProperty('--h',Math.min(Math.max(p.x-E.left-x,20),w-20)+'px');an(q,[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.06)',offset:.7},{opacity:1,transform:'none'}],260,o)};
+  const stille=()=>{$('siger').getAnimations().forEach(a=>a.cancel())},vis=(id,v)=>$(id).setAttribute('opacity',v);
+  vis('glo',1);$('pupil').animate([{transform:'none'},{transform:'translateY(4px)'}],{duration:calm?1:250,fill:'forwards'});chat('Uh … er det en SOFA?');tone(420,0,.3,'square',.07,900);await wait(1900);
+  $('talk').getAnimations().forEach(a=>a.cancel());$('talk').style.opacity=0;
+  await an(bot,[{transform:'none'},{transform:'scale(1.1,.86)'}],260,o);tone(300,0,.35,'square',.1,950);
+  await an(bot,[{transform:'scale(1.1,.86)'},{transform:`translate(${(sofa.x-b.left-b.width/2)*.6}px,-46px) rotate(10deg)`,offset:.42},{transform:sofa.t()}],650,o);
+  tone(170,0,.3,'sine',.4,70);an($('sofa'),[{transform:'none'},{transform:'scale(1.05,.8)'},{transform:'scale(.98,1.06)'},{transform:'none'}],480);
+  await an(bot,[{transform:sofa.t(5,0,1.16,.78)},{transform:sofa.t(-7,0,.95,1.07)},{transform:sofa.t()}],420,o);
+  vis('glo',0);sig('Mmm. Blød.',sofa);await wait(1700);
+  // slik, slik
+  $('arm').style.opacity=0;vis('slik',1);sig('Slik … slik … slik …',sofa);
+  for(let n=0;n<6;n++){tone(520,0,.13,'triangle',.16,880);tone(260,.02,.1,'sawtooth',.03,420);an($('tunge'),[{transform:'scaleY(.35)'},{transform:'scaleY(1.15) translateX(6px)'},{transform:'scaleY(.35)'}],400);await an(bot,[{transform:sofa.t()},{transform:sofa.t(1,7)},{transform:sofa.t()}],calm?1:440,o);if(calm)await wait(350)}
+  // … og så får han øje på skiltet
+  vis('slik',0);$('arm').style.opacity=1;stille();vis('glo',1);$('pupil').animate([{transform:'none'},{transform:'none',offset:.35},{transform:'translate(5px,2px)'}],{duration:calm?1:900,fill:'forwards'});await wait(650);
+  sig('… Reserveret?',sofa);tone(700,0,.12,'square',.08);tone(500,.16,.25,'square',.08);await wait(1700);stille();
+  // hop ned på gulvet
+  await an(bot,[{transform:sofa.t()},{transform:sofa.t(3,0,1.1,.84)}],200,o);tone(800,0,.4,'square',.09,220);
+  await an(bot,[{transform:sofa.t()},{transform:`translate(${(sofa.x+gulv.x)/2-b.left-b.width/2}px,${f.top-b.top-b.height/2-24}px) rotate(-14deg) scale(${sofa.k})`,offset:.38},{transform:gulv.t()}],700,o);
+  tone(150,0,.18,'sine',.35,70);burst(gulv.x-E.left,gulv.bottom-E.top,calm?0:14,240,true);await an(bot,[{transform:gulv.t(3,0,1.14,.8)},{transform:gulv.t()}],220,o);
+  $('pupil').getAnimations().forEach(a=>a.cancel());$('siger').style.fontSize='20px';sig("Nåh, nej det er jo Hanne's",gulv);[392,330,262].forEach((q,i)=>tone(q,i*.17,.16,'square',.09));await wait(3600);
+  // tilbage på pladsen, som om intet var hændt
+  stille();$('siger').style.fontSize='';vis('glo',0);tone(300,0,.4,'square',.09,1000);
+  await an(bot,[{transform:gulv.t()},{transform:`translate(${(gulv.x-b.left-b.width/2)*.5}px,-60px) rotate(8deg) scale(.9)`,offset:.62},{transform:'none'}],800,o);
+  an(bot,[{transform:'scale(1.1,.88)'},{transform:'none'}],220);bot.getAnimations().forEach(a=>{if(!a.animationName&&a.effect.getTiming().fill=='forwards')a.cancel()});wheeling=false;
+}
 async function reveal(){
   boom();navigator.vibrate?.(80);
   const w=$('hjul').getBoundingClientRect(),s=$('stage').getBoundingClientRect(),x=w.left-s.left+w.width/2,y=w.top-s.top+w.height/2;
@@ -346,10 +382,10 @@ async function reveal(){
   await an($('card'),[{transform:`translateY(${dy}px) scale(.04) rotate(-380deg)`},{transform:'translateY(-40px) scale(1.08) rotate(6deg)',offset:.72},{transform:'none'}],1250,{easing:'ease-in-out'});
   count();
   $('bot').style.opacity=1;await an($('bot'),[{transform:'translateY(-90vh) rotate(-30deg)'},{transform:'none',offset:.6,easing:'ease-out'},{transform:'translateY(-26px)',offset:.8,easing:'ease-in'},{transform:'none'}],850,{easing:'ease-in'});
-  joke=0;chat('Glædelig jul, Hanne!');burst(x,s.height*.3,calm?0:60,650);
-  $('again').style.opacity=1;an($('shine'),[{left:'-45%'},{left:'125%'}],1100);
+  joke=0;chat('Glædelig jul, Hanne!');burst(x,s.height*.3,calm?0:60,650);an($('shine'),[{left:'-45%'},{left:'125%'}],1100);
+  await wait(2300);await sofatur();chat('Glædelig jul, Hanne!');$('again').style.opacity=1;
 }
-const jokes=['Jeg har varmet sofaen op for dig. Selv tak.','Regel 1: Kun Hanne. Regel 2: Og mig.','Fjernbetjeningen følger med. Måske.','Krummer er forbudt. Også de små.','Jeg kradser ikke i den. Jeg signerer den.','Hvis nogen spørger, er sofaen optaget. For evigt.','Nu må du gerne kramme hele familien.','Glædelig jul, Hanne!'];
+const jokes=['Jeg hedder Mons. Jeg har aldrig rørt den sofa.','Regel 1: Kun Hanne. Regel 2: Og Mons.','Fjernbetjeningen følger med. Måske.','Der er ingen kattehår i sofaen. Endnu.','Krummer er forbudt. Også de små.','Jeg kradser ikke i den. Jeg signerer den.','Nu må du gerne kramme hele familien.','Glædelig jul, Hanne!'];
 $('bot').onclick=()=>{if(wheeling)return;audio();chat(jokes[joke++%jokes.length]);tone(500,0,.14,'square',.1,900);tone(900,.12,.16,'square',.1,1300);
   an($('bot'),[{transform:'none'},{transform:'translateY(-30px) rotate(7deg)'},{transform:'none'}],420);
   const b=$('bot').getBoundingClientRect(),s=$('stage').getBoundingClientRect();if(!calm)burst(b.left-s.left+b.width/2,b.top-s.top+b.height/2,26,520,true)};
