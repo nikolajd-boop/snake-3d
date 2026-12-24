@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Gave til Kasper</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Et animeret julegavekort til Kasper, lavet til mobilen. En levende gave gemmer sig i sneen, en robotren snurrer et gavehjul fuldt af dårlige gaver, og til sidst kommer et personligt gavebevis frem. Papirklip-stil i turkis, indigo og orange. Christmas gift card, julekort, digitalt gavekort.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light;--sky:#5cc4dc;--sky2:#dcf7ee;--ink:#0b2b45;--red:#3b34b8;--dark:#2a2490;--gold:#ff9a3d;--cream:#fffbea;--fir:#0f6a5a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:700 17px/1.35 Figtree,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:12px}
+#stage{position:relative;height:100%;min-height:440px;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 72%)}
+svg{display:block;overflow:visible}
+svg *{transform-box:fill-box}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<style>
+#land{position:absolute;inset:auto 0 0;width:100%;height:62%}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+#top{position:absolute;inset:0 0 auto;padding:max(7vh,34px) 20px 0;text-align:center;z-index:2;transition:opacity .4s}
+h1{margin:0;font:400 clamp(44px,15vw,84px)/1.02 Shrikhand,Georgia,serif}
+#hint{margin:10px 0 0;font-size:18px}
+#snd{position:absolute;right:12px;top:12px;z-index:9;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--cream)}
+#snd.off .on{display:none}#snd:not(.off) .no{display:none}
+</style>
+<svg id="land" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <circle cx="306" cy="92" r="58" fill="#fff3c4"/>
+  <path d="M-1500 190H-300Q-160 90-20 170T200 150T420 160T720 130H1900V420H-1500Z" fill="#a9e3e4"/>
+  <path d="M-1500 250H-300Q-120 170 60 226T330 196T720 230H1900V420H-1500Z" fill="#cdf1ec"/>
+  <g id="firs"></g>
+  <g>
+    <path d="M44 214h64v44H44z" fill="#2a2490"/><path d="M44 214h22v44H44z" fill="#1e1a6e"/>
+    <path d="M34 218l42-38 42 38z" fill="#fff"/><path d="M34 218l42-38v38z" fill="#cfe9f3"/>
+    <path d="M94 176h11v22H94z" fill="#1e1a6e"/>
+    <path d="M74 228h14v14H74zM52 228h9v14h-9z" fill="#ff9a3d"/><path d="M93 232h10v26H93z" fill="#0b2b45"/>
+    <g id="smoke" fill="#fff"><circle cx="99" cy="168" r="6"/><circle cx="99" cy="168" r="6"/><circle cx="99" cy="168" r="6"/></g>
+  </g>
+  <path d="M-1500 262H-300Q-90 222 110 262T420 250T720 262H1900V420H-1500Z" fill="#fff"/>
+  <path d="M-1500 330H-300Q-60 286 170 322T720 306H1900V420H-1500Z" fill="#e3f6f7"/>
+</svg>
+<header id="top"><h1>Til Kasper</h1><p id="hint">Tryk på gaven – men stille, den sover</p></header>
+<button id="snd" type="button" aria-label="Lyd til eller fra">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b2b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="#0b2b45"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>
+</button>
+
+<style>
+#gift{position:absolute;left:50%;bottom:9%;width:min(76vw,44vh,360px);margin-left:calc(min(76vw,44vh,360px)/-2);padding:0;z-index:3}
+#gift svg{width:100%}
+#legs{transform-origin:50% 0;transform:scaleY(0)}
+#body{transform:translateY(38px);transition:transform .25s}
+.up #legs{transform:scaleY(1)}.up #body{transform:none}
+#legs g{transform-origin:50% 0}
+.run #l1{animation:st .22s infinite alternate ease-in-out}.run #l2{animation:st .22s -.22s infinite alternate-reverse ease-in-out}
+.run #body{animation:bob .11s infinite alternate}
+@keyframes st{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+@keyframes bob{to{transform:translateY(-7px)}}
+#lid{transform-origin:0% 100%}
+.idle #lid{animation:peek 4.6s infinite}
+.idle #pup{animation:look 4.600s infinite}
+@keyframes peek{0%,34%,86%,100%{transform:none}40%,80%{transform:translateY(-31px) rotate(-2deg)}}
+@keyframes look{0%,46%{transform:translateX(-5px)}54%,66%{transform:translateX(5px)}74%,100%{transform:none}}
+#say{position:absolute;left:50%;bottom:calc(9% + min(76vw,44vh,360px)*1.080);transform:translateX(-50%);z-index:5;width:max-content;max-width:min(86vw,360px);padding:12px 20px;border-radius:24px;background:var(--cream);font-size:20px;font-weight:800;text-align:center;opacity:0;transition:opacity .15s}
+#say::after,#talk::after{content:"";position:absolute;left:50%;top:calc(100% - 2px);margin-left:-11px;border:11px solid transparent;border-top-color:var(--cream);border-bottom:0}
+#say.on{opacity:1}
+</style>
+<p id="say" role="status" style="margin:0"></p>
+<button id="gift" class="idle" type="button" aria-label="Åbn gaven">
+<svg viewBox="0 0 300 330" aria-hidden="true">
+  <ellipse cx="150" cy="322" rx="112" ry="9" fill="#a5d2db"/>
+  <g id="legs"><g id="l1"><path d="M112 278v32" stroke="#0b2b45" stroke-width="11" stroke-linecap="round"/><path d="M104 304h20q12 2 12 16h-34q-4-10 2-16z" fill="#0f6a5a"/></g><g id="l2"><path d="M182 278v32" stroke="#0b2b45" stroke-width="11" stroke-linecap="round"/><path d="M174 304h20q12 2 12 16h-34q-4-10 2-16z" fill="#0f6a5a"/></g></g>
+  <g id="body">
+    <path d="M46 98h208v44H46z" fill="#07182a"/>
+    <g id="eyes"><circle cx="112" cy="118" r="11" fill="#fff"/><circle cx="148" cy="118" r="11" fill="#fff"/><g id="pup" fill="#0b2b45"><circle cx="112" cy="119" r="5"/><circle cx="148" cy="119" r="5"/></g></g>
+    <path d="M40 130h220v142q0 10-10 10H50q-10 0-10-10z" fill="#3b34b8"/>
+    <path d="M200 130h60v142q0 10-10 10h-50z" fill="#2a2490"/>
+    <g fill="#8f8bff"><circle cx="72" cy="172" r="7"/><circle cx="104" cy="206" r="7"/><circle cx="70" cy="244" r="7"/></g><g fill="#3b34b8"><circle cx="236" cy="176" r="7"/><circle cx="216" cy="212" r="7"/><circle cx="238" cy="250" r="7"/></g>
+    <path d="M130 130h40v152h-40z" fill="#ff9a3d"/><path d="M158 130h12v152h-12z" fill="#e5741a"/>
+    <g id="lid">
+      <path d="M26 104q0-8 8-8h232q8 0 8 8v38H26z" fill="#4b44d6"/><path d="M200 96h66q8 0 8 8v38h-74z" fill="#2f29a0"/><path d="M26 134h248v8H26z" fill="#1b1764"/>
+      <path d="M126 96h48v46h-48z" fill="#ff9a3d"/><path d="M160 96h14v46h-14z" fill="#e5741a"/>
+      <path d="M150 92C120 30 62 34 66 66c3 24 52 30 84 26z" fill="#ff9a3d"/><path d="M150 92C124 58 92 52 92 66c0 14 34 24 58 26z" fill="#a84a08"/>
+      <path d="M150 92C180 30 238 34 234 66c-3 24-52 30-84 26z" fill="#ffb566"/><path d="M150 92C176 58 208 52 208 66c0 14-34 24-58 26z" fill="#a84a08"/>
+      <rect x="132" y="74" width="36" height="28" rx="11" fill="#ff9a3d"/><path d="M156 74h1q11 0 11 11v6q0 11-11 11h-1z" fill="#e5741a"/>
+    </g>
+  </g>
+</svg>
+</button>
+
+<style>
+#wheel{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 14px 12px;visibility:hidden}
+#wheel.on{visibility:visible}
+#wheel h2{margin:0 0 20px;font:400 clamp(32px,10vw,50px)/1.05 Shrikhand,Georgia,serif}
+#hjul{position:relative;flex:none;width:min(84vw,47vh,420px);aspect-ratio:1;padding:0;border-radius:50%}
+#disc{width:100%;height:100%;will-change:transform}
+#disc *,#talk svg *{transform-box:view-box}
+#hjul.go{animation:pulse .7s infinite alternate ease-in-out}
+@keyframes pulse{to{transform:scale(1.035)}}
+#pil{position:absolute;left:50%;top:-15px;width:38px;margin-left:-19px;transform-origin:50% 20%;z-index:2}
+#wheel #row{width:min(100%,440px);height:auto;margin:10px 0 0}
+#wheel #bot svg{height:min(21vh,165px)}
+#wheel #talk{flex:1;min-height:92px;margin:0 0 6px 10px;display:flex;align-items:center;gap:12px;font-size:17px}
+#talk svg{flex:none;width:54px;height:54px}
+#talk b{display:block;font:400 20px/1.1 Shrikhand,Georgia,serif;color:var(--red);margin-bottom:3px}
+#talk small{display:block;font-size:15px;font-weight:700;line-height:1.25}
+@media(max-width:350px){#wheel #talk{gap:8px}#talk svg{width:40px;height:40px}#talk b{font-size:17px}#talk small{font-size:14px}}
+@media(max-height:560px){#wheel h2{font-size:28px;margin-bottom:16px}}
+</style>
+<section id="wheel">
+  <h2>Gavehjulet</h2>
+  <button id="hjul" type="button" aria-label="Drej gavehjulet">
+    <svg id="disc" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+    <svg id="pil" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45L4 17a16 16 0 1 1 30 0z" fill="#0b2b45"/><circle cx="19" cy="15" r="7" fill="#ff9a3d"/></svg>
+  </button>
+</section>
+
+<style>
+#end{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 18px 18px;visibility:hidden}
+#end.on{visibility:visible}
+#row{position:relative;flex:none;width:min(100%,400px);height:min(25vh,196px);display:flex;align-items:center;z-index:2;margin-bottom:calc(min(25vh,196px)*-.150);pointer-events:none}
+#bot{flex:none;padding:0;pointer-events:auto}
+#bot svg{height:min(25vh,196px);width:auto}
+#arm{transform-origin:12% 92%;animation:wave .5s infinite alternate ease-in-out}
+#f1,#f2{transform-origin:50% 0;animation:kick .7s infinite alternate ease-in-out}#f2{animation-delay:-.7s}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(26deg)}}
+@keyframes kick{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+#nose{transform-origin:50% 50%;animation:lamp 1.1s infinite alternate ease-in-out}
+@keyframes lamp{from{fill:#ff3d57}to{fill:#ff8f9c;transform:scale(1.12)}}
+#lids{animation:blink 3.400s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#talk{margin:0 0 30px 4px;position:relative;line-height:1.25;padding:12px 16px;border-radius:20px;background:var(--cream);font-weight:800;opacity:0}
+#talk::after{left:-9px;top:50%;margin:-10px 0 0;border:10px solid transparent;border-right-color:var(--cream);border-left:0}
+#card{position:relative;flex:none;width:min(100%,400px);background:var(--cream);border-radius:22px;overflow:hidden;text-align:center;box-shadow:0 14px 0 -4px #17617a66}
+#card .a{padding:30px 16px 18px}
+#card h2{margin:0;font-size:19px;font-weight:800}
+#card strong{display:block;margin:4px 0 2px;color:var(--red);font:400 clamp(32px,11vw,50px)/1.050 Shrikhand,Georgia,serif;white-space:nowrap}
+#card .y{margin:0;font-size:22px;font-weight:800}
+dl{display:flex;justify-content:center;gap:26px;margin:16px 0 0}dt{font-size:14px;font-weight:500}dd{margin:0;white-space:nowrap;font:400 25px/1.150 Shrikhand,Georgia,serif}
+#stub{position:relative;background:var(--red);color:#fff;padding:14px 16px 16px;border-top:4px dotted var(--cream)}
+#stub b{font:400 40px/1 Shrikhand,Georgia,serif;font-variant-numeric:tabular-nums}
+#stub p{margin:4px 0 0;font-size:14px}
+#shine{position:absolute;inset:-20% auto -20% -45%;width:32%;background:linear-gradient(90deg,#fff0,#fffc,#fff0);transform:rotate(14deg);pointer-events:none}
+#again{margin-top:26px;min-height:46px;padding:10px 24px;border-radius:99px;background:var(--ink);color:#fff;z-index:8}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
+@media(max-width:350px){#talk{font-size:15px;padding:10px 12px}#stub p{font-size:13px}#card .a,#stub{padding-inline:8px}}
+@media(max-height:560px){#card .a{padding:22px 14px 10px}dl{margin-top:8px}#again{margin-top:16px}#end{padding-top:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<section id="end" aria-live="polite">
+  <div id="row">
+    <button id="bot" type="button" aria-label="Robotrenen – tryk for en hilsen">
+    <svg viewBox="0 0 176 250" aria-hidden="true">
+      <g fill="none" stroke="#8a5a34" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M66 82C58 60 42 54 36 22M52 58Q34 58 22 42M42 40Q50 30 50 16"/><path d="M110 82C118 60 134 54 140 22M124 58Q142 58 154 42M134 40Q126 30 126 16"/></g>
+      <g id="f1"><path d="M70 208v24" stroke="#7b8794" stroke-width="12"/><path d="M58 230h22v18H52z" fill="#0b2b45"/></g>
+      <g id="f2"><path d="M106 208v24" stroke="#7b8794" stroke-width="12"/><path d="M96 230h22l6 18H96z" fill="#0b2b45"/></g>
+      <path d="M52 172q-24 8-22 34" fill="none" stroke="#7b8794" stroke-width="12" stroke-linecap="round"/><path d="M21 202h18l3 15H18z" fill="#0b2b45"/>
+      <g id="arm"><path d="M124 176q26-4 30-38" fill="none" stroke="#7b8794" stroke-width="12" stroke-linecap="round"/><path d="M143 122h24l-4 17h-17z" fill="#0b2b45"/></g>
+      <rect x="48" y="150" width="80" height="66" rx="22" fill="#c98a52"/><path d="M106 150q22 0 22 22v22q0 22-22 22z" fill="#a86d3a"/><ellipse cx="86" cy="196" rx="20" ry="16" fill="#f1d3ab"/>
+      <path d="M38 96Q14 84 12 102q6 16 26 14zM138 96q24-12 26 6-6 16-26 14z" fill="#a86d3a"/>
+      <rect x="36" y="76" width="104" height="84" rx="30" fill="#c98a52"/><path d="M112 76q28 2 28 30v24q0 28-28 30z" fill="#a86d3a"/>
+      <rect x="47" y="90" width="82" height="38" rx="15" fill="#07182a"/>
+      <g id="lids" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"><path d="M60 112q8-13 16 0M100 112q8-13 16 0"/></g>
+      <ellipse cx="88" cy="144" rx="33" ry="20" fill="#f1d3ab"/><path d="M76 152q12 9 24 0" fill="none" stroke="#0b2b45" stroke-width="4" stroke-linecap="round"/>
+      <circle id="nose" cx="88" cy="134" r="11" fill="#ff3d57"/><circle cx="84" cy="130" r="3.500" fill="#fff"/>
+      <path d="M46 160q42 16 84 0v14q-42 16-84 0z" fill="#ff9a3d"/><path d="M104 172l18-5 6 34-18 3z" fill="#e5741a"/><path d="M110 200l18-3M107 184l18-4" stroke="#fffbea" stroke-width="4"/>
+    </svg></button>
+    <p id="talk"></p>
+  </div>
+  <article id="card">
+    <div class="a">
+      <h2>Gavekort til</h2>
+      <strong>ChatGPT Pro</strong>
+      <p class="y">i et helt år</p>
+      <dl><div><dt>Til</dt><dd>Kasper</dd></div><div><dt>Fra</dt><dd>Mor &amp; Far</dd></div></dl>
+    </div>
+    <div id="stub"><b><span id="n">365</span> dage</b><p>Personligt gavebevis – indløses hos Mor&nbsp;&amp;&nbsp;Far</p></div>
+    <i id="shine"></i>
+  </article>
+  <button id="again" type="button">Pak den ind igen</button>
+</section>
+<div id="flash"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=(a,b)=>a+Math.random()*(b-a);
+const an=(el,k,d,o={})=>el.animate(k,{duration:calm?1:d,easing:'ease-out',...o}).finished.catch(()=>{});
+
+// Landskab: graner i sne
+$('firs').innerHTML=[[-60,250,1],[-16,252,.8],[150,240,.7],[176,238,.95],[330,238,1.15],[368,244,.85],[430,240,1.1],[-150,262,1.2],[-250,256,.8],[540,238,.8],[600,244,1.15],[760,240,.9],[-420,256,1]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5-4h10v16H-5z" fill="#0b2b45"/><path d="M0-92l22 38H12l20 30H18l18 26h-72l18-26h-14l20-30h-10z" fill="#0f6a5a"/><path d="M0-92l22 38H12l20 30H18l18 26H0z" fill="#0a4f45"/><path d="M0-92l12 21q-6 5-12 0-6 5-12 0z" fill="#fff"/></g>`).join('');
+if(!calm)[...$('smoke').children].forEach((c,i)=>c.animate([{transform:'none',opacity:.9},{transform:'translate(22px,-60px) scale(2.4)',opacity:0}],{duration:3600,delay:-1200*i,iterations:1/0}));
+
+// Sne og konfetti
+const cv=$('fx'),cx=cv.getContext('2d');let W,H,bits=[],last=0;
+const flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:rnd(1.6,5),p:rnd(0,6)}));
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+new ResizeObserver(size).observe(cv);size();
+const colors=['#3b34b8','#ff9a3d','#0f6a5a','#ffffff','#8f8bff','#8fd6e8'];
+const burst=(x,y,n,v,snow)=>{for(let i=0;i<n;i++){const a=rnd(-Math.PI,0),s=rnd(.25,1)*v;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s*1.25,w:rnd(6,12),h:rnd(8,16),a:rnd(0,6),s:rnd(-9,9),c:snow?'#fff':colors[i%6],o:snow||i%4==0})}};
+const frame=t=>{const d=Math.min((t-last)/1000,.05);last=t;cx.clearRect(0,0,W,H);
+  cx.fillStyle='#fff';cx.beginPath();
+  for(const f of flakes){if(!calm){f.y+=d*(.02+f.r*.016);f.x+=Math.sin(t/1400+f.p)*d*.02}if(f.y>1.02){f.y=-.02;f.x=Math.random()}cx.moveTo(f.x*W+f.r,f.y*H);cx.arc(f.x*W,f.y*H,f.r,0,7)}cx.fill();
+  bits=bits.filter(b=>b.y<H+30);
+  for(const b of bits){b.vy+=760*d;b.vx*=1-1.1*d;b.vy*=1-.9*d;b.x+=b.vx*d;b.y+=b.vy*d;b.a+=b.s*d;cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;if(b.o){cx.beginPath();cx.arc(0,0,b.w/2,0,7);cx.fill()}else{cx.scale(1,Math.cos(b.a*1.7));cx.fillRect(-b.w/2,-b.h/2,b.w,b.h)}cx.restore()}
+  requestAnimationFrame(frame)};requestAnimationFrame(frame);
+
+// Lyd: alt spilles af koden selv, først efter et tryk
+let ac,out,mute=false;
+const audio=()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=mute?0:.5;out.connect(ac.destination)}if(ac.state!='running')ac.resume().catch(()=>{})}catch{}};
+const tone=(f,at,len,type='square',v=.12,to)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.02);return o};
+const boom=()=>{if(!ac)return;const b=ac.createBuffer(1,ac.sampleRate*.7,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=.5;s.connect(g).connect(out);s.start();tone(160,0,.6,'sine',.5,35)};
+let tune=[];
+const music=()=>{const m=n=>440*2**((n-69)/12),q=.36;let t=.4;
+  for(const [n,l] of [[67,1],[72,1],[72,.5],[74,.5],[72,.5],[71,.5],[69,1],[69,1],[69,1],[74,1],[74,.5],[76,.5],[74,.5],[72,.5],[71,1],[67,1],[67,1],[76,1],[76,.5],[77,.5],[76,.5],[74,.5],[72,1],[69,1],[67,.5],[67,.5],[69,1],[74,1],[71,1],[72,2.5]]){tune.push(tone(m(n),t,l*q*1.1,'square',.09),tone(m(n+12),t,l*q*1.6,'triangle',.08));t+=l*q}
+  [48,53,50,43,52,45,43,48].forEach((n,i)=>{const b=.4+q+i*3*q;tune.push(tone(m(n),b,q*1.5,'triangle',.24));if(i<7)tune.push(tone(m(n+12),b+q,q*.7,'triangle',.12),tone(m(n+12),b+2*q,q*.7,'triangle',.12))})};
+const hush=()=>{tune.forEach(o=>{try{o?.stop()}catch{}});tune=[]};
+$('snd').onclick=()=>{mute=!mute;$('snd').classList.toggle('off',mute);audio();if(out)out.gain.value=mute?0:.5};
+
+// Historien
+const gift=$('gift'),say=$('say');let step=0,busy=false,joke=0;
+const speak=s=>{say.textContent=s;say.classList.toggle('on',!!s)};
+const hop=(h=60,d=520)=>an(gift,[{transform:'none'},{transform:'scale(1.1,.86)',offset:.18},{transform:`translateY(${-h}px) scale(.94,1.08) rotate(-5deg)`,offset:.5},{transform:'scale(1.08,.9)',offset:.84},{transform:'none'}],d);
+const acts=[
+  async()=>{speak('Hallo! Jeg sov!');tone(240,0,.3,'square',.14,720);await hop();await wait(300)},
+  async()=>{speak('Du kan ikke se mig!');gift.classList.add('up');tone(300,0,.25,'square',.12,900);await wait(700);
+    // Gaven dukker ned i sneen og stikker op de forkerte steder
+    if(!calm){const w=innerWidth/2,h=gift.clientHeight*1.7,o={fill:'forwards'};
+      const down=x=>{tone(620,0,.3,'square',.1,140);return an(gift,[{transform:`translate(${x}px,0)`},{transform:`translate(${x}px,-26px)`,offset:.25},{transform:`translate(${x}px,${h}px)`}],520,{...o,easing:'ease-in'})};
+      const up=(x,y)=>{tone(180,0,.25,'square',.1,760);return an(gift,[{transform:`translate(${x}px,${h}px)`},{transform:`translate(${x}px,${y-22}px)`,offset:.75},{transform:`translate(${x}px,${y}px)`}],420,o)};
+      const far=Math.min(w*.62,260),half=gift.clientHeight*.62;
+      await down(0);speak('');await wait(500);await up(-far,half);await wait(550);await an(gift,[{transform:`translate(${-far}px,${half}px)`},{transform:`translate(${-far}px,${h}px)`}],260,o);
+      await wait(260);await up(far,half);await wait(550);await an(gift,[{transform:`translate(${far}px,${half}px)`},{transform:`translate(${far}px,${h}px)`}],260,o);
+      await wait(600);gift.classList.remove('up');await up(0,0);gift.getAnimations().forEach(a=>a.cancel())}
+    gift.classList.remove('up');speak('Øv. Du er god til det her.');await wait(1300)},
+  async()=>{const lines=['Henter julestemning …','98 % … 99 % …','99 % … 99 % …','Øh, hvad er det for en kna–'];
+    for(let i=0;i<4;i++){speak(lines[i]);const a=3+i*4;tone(110*(i+1),0,.85,'sawtooth',.05,150*(i+1.4));
+      await an(gift,Array.from({length:13},(_,k)=>({transform:k%12?`translateX(${k%2?a:-a}px) rotate(${k%2?a/3:-a/3}deg) scale(${1+i*.04+k*.003})`:`scale(${1+i*.04})`})),i<3?950:700,{easing:'linear'});if(calm)await wait(900)}
+    await openBox();await wheelShow();await reveal()}
+];
+gift.onclick=async()=>{if(busy||step>2)return;audio();busy=true;gift.classList.remove('idle');
+  $('hint').textContent=['Ups. Den vågnede. Prøv igen','Der er den! Tryk en sidste gang','Åh åh …'][step];
+  await acts[step++]();busy=false;if(step<3){speak('');gift.classList.add('idle')}};
+const count=()=>new Promise(r=>{const t0=performance.now(),f=t=>{const k=Math.min(Math.max((t-t0)/1700,0),1);$('n').textContent=Math.max(1,Math.round(365*(1-(1-k)**3)));k<1&&!calm?requestAnimationFrame(f):($('n').textContent=365,r())};requestAnimationFrame(f)});
+const chat=s=>{$('talk').textContent=s;an($('talk'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.06)',offset:.7},{opacity:1,transform:'none'}],320,{fill:'forwards'})};
+async function openBox(){
+  speak('');boom();navigator.vibrate?.(80);
+  const g=gift.getBoundingClientRect(),s=$('stage').getBoundingClientRect(),x=g.left-s.left+g.width/2,y=g.top-s.top+g.height*.4;
+  an($('flash'),[{opacity:.95},{opacity:0}],500);burst(x,y,calm?0:170,1050);
+  $('top').style.opacity=0;$('eyes').style.opacity=0;
+  an($('lid'),[{transform:'none'},{opacity:1,offset:.5},{transform:'translate(150px,-620px) rotate(540deg)',opacity:0}],900,{fill:'forwards',easing:'cubic-bezier(.1,.7,.5,1)'});
+  await wait(900);
+}
+
+// Gavehjulet. Felt 0 er den rigtige gave; hjulet passerer felterne i faldende orden
+const gifts=[
+ ['Hemmelig gave','Den er ret god. Det er alt, jeg siger.','<text y="11" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="31" fill="#3b34b8">?</text>'],
+ ['Skovle sne hele januar','Skovlen er pakket ind for sig selv.','<g transform="rotate(35)"><path d="M-1.700-14h3.400V3h-3.400z" fill="#a86d3a"/><path d="M-5-15H5v3H-5z" fill="#0b2b45"/><path d="M-7 1H7v8q0 6-7 6t-7-6z" fill="#3b34b8"/><path d="M0 1h7v8q0 6-7 6z" fill="#2a2490"/></g>'],
+ ['Et halvt puslespil','499 brikker. Ud af 1000.','<path d="M-11-8h7q-3-6 2-6t2 6h8v7q6-3 6 2t-6 2v9H-11v-8q5 2 5-3t-5-2z" fill="#ff9a3d" stroke="#e5741a" stroke-width="1.500" stroke-linejoin="round"/>'],
+ ['Festival med mor','Hun har købt matchende bøllehatte.','<path d="M-8-9q8-4 16 0l3 12h-22z" fill="#ff8fb0"/><path d="M-10 0h20l1 3h-22z" fill="#3b34b8"/><path d="M-11 3h22l5 7q-16 6-32 0z" fill="#e8668d"/><g fill="#fffbea"><circle cx="-3" cy="-6" r="1.600"/><circle cx="4" cy="-4" r="1.600"/><circle cx="-8" cy="8" r="1.600"/><circle cx="7" cy="8" r="1.600"/></g>'],
+ ['En død powerbank','Skal bare lige lades. I tre dage.','<rect x="-13" y="-8" width="24" height="16" rx="3" fill="#0b2b45"/><rect x="11" y="-3.500" width="4" height="7" rx="1.500" fill="#0b2b45"/><rect x="-10" y="-5" width="18" height="10" rx="1.500" fill="#dfe6ea"/><rect x="-9" y="-4" width="3" height="8" fill="#ff3d57"/>'],
+ ['Fars bedste vittigheder','Bind 1 af 47.','<path d="M-11-13H8q3 0 3 3v20q0 3-3 3H-11z" fill="#0f6a5a"/><path d="M-11-13h4v26h-4z" fill="#0a4f45"/><path d="M-4-4q1.500-4 4 0M4-4q1.500-4 4 0M-4 2q6 9 12 0z" fill="#ffd23f" stroke="#ffd23f" stroke-width="1.600" stroke-linecap="round"/>'],
+ ['Strikkede underbukser','De kradser kun lidt. Hele tiden.','<path d="M-13-9h26l-1 9-8 9H-4l-8-9z" fill="#ff8fb0"/><path d="M-13 0q9 0 9 9l-1 1-8-8zM13 0Q4 0 4 9l1 1 8-8z" fill="#fffbea"/><path d="M-13-9h26l-.5 4h-25z" fill="#3b34b8"/><path d="M-11-2l3 3 3-3 3 3M11-2L8 1 5-2" stroke="#fffbea" stroke-width="1.600" fill="none"/>'],
+ ['Makrel i tomat','Bedst før: i går.','<rect x="-14" y="-8" width="28" height="17" rx="6" fill="#aab6bf"/><rect x="-12" y="-6" width="24" height="12" rx="4.500" fill="#e8452f"/><path d="M-8 0q6-6 12 0l4-3v6l-4-3q-6 6-12 0z" fill="#dfe6ea"/><circle cx="-4" cy="-.5" r="1" fill="#0b2b45"/>'],
+ ['Et ur uden visere','Klokken er noget. Det er sikkert.','<path d="M-5-15H5l1 30H-6z" fill="#a86d3a"/><circle r="10.500" fill="#0b2b45"/><circle r="8" fill="#fffbea"/><path d="M0-7v2M0 5v2M-7 0h2M5 0h2" stroke="#0b2b45" stroke-width="1.600"/>'],
+ ['En pose luft','Frisk. Fra Vesterhavet.','<path d="M-9-8q-6 10-2 19 11 5 22 0 4-9-2-19z" fill="#bfe9f2" stroke="#4aa6bd" stroke-width="1.500"/><path d="M-9-8L-6-14H6L9-8z" fill="#8fd6e8" stroke="#4aa6bd" stroke-width="1.500"/><path d="M-9-8H9" stroke="#ff9a3d" stroke-width="3" stroke-linecap="round"/><path d="M-6 0q3-3 6 0t6 0M-6 6q3-3 6 0t6 0" stroke="#fff" stroke-width="1.700" fill="none"/>']];
+const fills=['#ff9a3d','#3b34b8','#ffe27a','#0f6a5a','#ff8fb0','#3b34b8','#ffe27a','#0f6a5a','#ff8fb0','#3b34b8'];
+const pol=(r,a)=>`${(r*Math.sin(a*Math.PI/180)).toFixed(2)} ${(-r*Math.cos(a*Math.PI/180)).toFixed(2)}`;
+$('disc').innerHTML=`<circle r="107" fill="#0b2b45"/>`+gifts.map((g,i)=>`<path id="s${i}" d="M0 0L${pol(99,i*36-18)}A99 99 0 0 1 ${pol(99,i*36+18)}z" fill="${fills[i]}"/>`).join('')
+  +gifts.map((g,i)=>`<g transform="rotate(${i*36}) translate(0 -70)"><circle r="19" fill="#fffbea"/>${g[2]}</g><circle r="3.600" transform="rotate(${i*36+18}) translate(0 -102)" fill="#fffbea"/>`).join('')
+  +`<circle r="24" fill="#0b2b45"/><circle r="19" fill="#ff9a3d"/><path d="M0-14L3.500-5 13-4.300 5.700 2 8 11.300 0 6.200-8 11.300-5.700 2-13-4.300-3.500-5z" fill="#3b34b8"/>`;
+let A=0,at=-1,flick=0,wheeling=false;
+const icon=i=>`<svg viewBox="-19 -19 38 38" aria-hidden="true">${gifts[i][2]}</svg>`;
+const turn=a=>{A=a;$('disc').style.transform=`rotate(${a}deg)`;const i=Math.floor((((-a%360)+360)%360+18)/36)%10;
+  if(i!=at){at=i;flick=1;tone(i?1150:1700,0,.035,'square',.09);$('talk').innerHTML=`${icon(i)}<span><b>${gifts[i][0]}</b><small>${gifts[i][1]}</small></span>`}
+  flick*=.86;$('pil').style.transform=`rotate(${-24*flick}deg)`};
+// Hvert felt får sin egen tid: lynhurtigt først, så langsomt, at man kan nå at læse gaverne
+const spin=async to=>{at=-1;$('talk').getAnimations().forEach(a=>a.cancel());$('talk').style.opacity=1;
+  if(calm){for(let i=6;i>=0;i--){turn(to-i*36);await wait(1100)}return}
+  const k=[];let p=to,d=1.5;k.unshift([p-36,p,2.8]);p-=36;while(p>A+.01){const q=Math.max(A,p-36);k.unshift([q,p,Math.max(d,.048)*(p-q)/36]);d/=1.2;p=q}
+  await new Promise(done=>{let j=0,t0=performance.now(),last=k.length-1;const f=t=>{let u=(t-t0)/1000;while(j<last&&u>k[j][2]){u-=k[j][2];t0+=k[j][2]*1000;j++}
+    let v=Math.min(Math.max(u/k[j][2],0),1);if(j==last){if(v>=1){turn(to);return done()}v=1-(1-v)**2}turn(k[j][0]+(k[j][1]-k[j][0])*v);requestAnimationFrame(f)};requestAnimationFrame(f)})};
+const sad=()=>[[311,0,.3],[294,.32,.3],[277,.64,.3],[262,.96,1.1]].forEach(([f,t,l])=>tone(f,t,l,'sawtooth',.1,f*.94));
+const press=()=>new Promise(r=>{$('hjul').classList.add('go');$('hjul').onclick=()=>{$('hjul').onclick=null;$('hjul').classList.remove('go');audio();r()}});
+const line=async(s,ms)=>{chat(s);tone(420,0,.07,'square',.06,620);await wait(ms)};
+async function wheelShow(){
+  wheeling=true;turn(-180);$('talk').textContent='';$('talk').style.opacity=0;$('bot').style.opacity=0;
+  $('wheel').append($('row'));$('wheel').classList.add('on');
+  an(gift,[{transform:'none',opacity:1},{opacity:1,offset:.7},{transform:'translateY(80vh)',opacity:0}],700,{fill:'forwards',easing:'ease-in'});
+  an($('wheel').querySelector('h2'),[{transform:'translateY(-120px)'},{transform:'none'}],700);
+  await an($('hjul'),[{transform:'translateY(60vh) scale(.05) rotate(-500deg)'},{transform:'scale(1.08) rotate(8deg)',offset:.75},{transform:'none'}],1200);
+  $('bot').style.opacity=1;tone(700,0,.5,'square',.08,180);
+  await an($('bot'),[{transform:'translateY(-100vh) rotate(-30deg)'},{transform:'none',offset:.65,easing:'ease-out'},{transform:'translateY(-20px)',offset:.82,easing:'ease-in'},{transform:'none'}],850,{easing:'ease-in'});
+  await line('Halløj! Du troede vel ikke, det var så nemt?',2300);
+  chat('Drej gavehjulet. Det er helt tilfældigt. Næsten.');
+  await press();await spin(1800-207);sad();await wait(2600);
+  await line('Tillykke! De fås desværre kun i størrelse XXL.',2900);
+  await line('… Okay, okay. Én chance til.',1500);
+  chat('Tryk igen. Jeg krydser klovene for dig.');
+  await press();await spin(3600-20);sad();await wait(2600);
+  await line('Flot! Vi starter klokken 6 i morgen tidlig.',2700);
+  await line('Vent … min næse kilder …',1900);
+  // Renen snyder: et nys skubber hjulet over på det rigtige felt
+  const b=$('bot').getBoundingClientRect(),w=$('hjul').getBoundingClientRect();
+  chat('Aah … aaah …');tone(260,0,1.1,'triangle',.18,620);
+  const jump=an($('bot'),[{transform:'none'},{transform:'rotate(-20deg) translate(-10px,-4px) scale(1.04)',offset:.55},{transform:'rotate(24deg) translate(22px,-16px) scale(1.22)',offset:.64},{transform:'rotate(10deg)',offset:.8},{transform:'none'}],1900,{easing:'ease-in-out'});
+  await wait(calm?600:1180);chat('AAATJUUU!');tone(900,0,.4,'sawtooth',.16,90);boom();navigator.vibrate?.(60);
+  for(let i=0;i<(calm?0:70);i++){const a=rnd(-1.35,-.55),v=rnd(500,1150);bits.push({x:b.left+b.width*.6,y:b.top+b.height*.5,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:rnd(4,12),h:8,a:0,s:0,c:'#fff',o:true})}
+  if(!calm)an($('hjul'),[{transform:'none'},{transform:'translate(9px,-12px) rotate(3deg)',offset:.2},{transform:'translate(-5px,4px)',offset:.5},{transform:'none'}],600);
+  await wait(calm?300:650);
+  const a0=A,t0=performance.now();await new Promise(done=>{const f=t=>{const v=Math.min(Math.max((t-t0)/(calm?1:1100),0),1),e=1-(1-v)**3;turn(a0+20*e+Math.sin(v*Math.PI*3)*3*(1-v));v<1?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
+  await jump;[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.22,'square',.1));
+  if(!calm)$('s0').animate([{fill:'#ff9a3d'},{fill:'#fff3c4'}],{duration:180,iterations:26,direction:'alternate'});
+  await line('Undskyld! Hov … hvad skete der dér?',2300);
+  chat('Så blev det jo den rigtige gave …');for(let i=0;i<34;i++)tone(150+i*3,i*.055,.05,'triangle',.05+i*.007);
+  await wait(1950);wheeling=false;
+}
+async function reveal(){
+  boom();navigator.vibrate?.(80);
+  const w=$('hjul').getBoundingClientRect(),s=$('stage').getBoundingClientRect(),x=w.left-s.left+w.width/2,y=w.top-s.top+w.height/2;
+  an($('flash'),[{opacity:.95},{opacity:0}],500);burst(x,y,calm?0:190,1050);
+  $('talk').getAnimations().forEach(a=>a.cancel());$('talk').textContent='';$('talk').style.opacity=0;
+  $('wheel').classList.remove('on');$('end').prepend($('row'));
+  $('n').textContent=1;$('end').classList.add('on');$('bot').style.opacity=0;$('again').style.opacity=0;
+  const c=$('card').getBoundingClientRect(),dy=y-(c.top-s.top+c.height/2);
+  music();
+  await an($('card'),[{transform:`translateY(${dy}px) scale(.04) rotate(-380deg)`},{transform:'translateY(-40px) scale(1.08) rotate(6deg)',offset:.72},{transform:'none'}],1250,{easing:'ease-in-out'});
+  count();
+  $('bot').style.opacity=1;await an($('bot'),[{transform:'translateY(-90vh) rotate(-30deg)'},{transform:'none',offset:.6,easing:'ease-out'},{transform:'translateY(-26px)',offset:.8,easing:'ease-in'},{transform:'none'}],850,{easing:'ease-in'});
+  joke=0;chat('Glædelig jul, Kasper!');burst(x,s.height*.3,calm?0:60,650);
+  $('again').style.opacity=1;an($('shine'),[{left:'-45%'},{left:'125%'}],1100);
+}
+const jokes=['Et helt år! Jeg har pudset geviret til lejligheden.','Min næse er ikke rød. Det er en statuslampe.','Du må spørge om alt. Også hvor strømperne bliver af.','365 dage. Jeg har talt dem på klovene.','Nu må du gerne kramme mor og far.','Sneen? Den smelter nok af sig selv.','Jeg nøs ikke. Det var en opdatering.','Glædelig jul, Kasper!'];
+$('bot').onclick=()=>{if(wheeling)return;audio();chat(jokes[joke++%jokes.length]);tone(500,0,.14,'square',.1,900);tone(900,.12,.16,'square',.1,1300);
+  an($('bot'),[{transform:'none'},{transform:'translateY(-30px) rotate(7deg)'},{transform:'none'}],420);
+  const b=$('bot').getBoundingClientRect(),s=$('stage').getBoundingClientRect();if(!calm)burst(b.left-s.left+b.width/2,b.top-s.top+b.height/2,26,520,true)};
+$('card').onclick=e=>{if(!calm){const s=$('stage').getBoundingClientRect();burst(e.clientX-s.left,e.clientY-s.top,40,600)}};
+$('again').onclick=()=>{if(busy)return;hush();bits=[];$('end').classList.remove('on');$('talk').getAnimations().forEach(a=>a.cancel());$('lid').getAnimations().forEach(a=>{if(!a.animationName)a.cancel()});gift.getAnimations().forEach(a=>a.cancel());$('eyes').style.opacity=1;$('top').style.opacity=1;$('hint').textContent='Tryk på gaven – nu sover den igen';step=0;gift.classList.add('idle')};
+}
+</script>
+</body>
+</html>
