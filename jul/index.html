@@ -113,7 +113,7 @@ h1{margin:0;font:400 clamp(44px,15vw,84px)/1.02 Shrikhand,Georgia,serif}
 #card h2{margin:0;font-size:19px;font-weight:800}
 #card strong{display:block;margin:4px 0 2px;color:var(--red);font:400 clamp(36px,12.500vw,56px)/1.050 Shrikhand,Georgia,serif;white-space:nowrap}
 #card .y{margin:0;font-size:22px;font-weight:800}
-dl{display:flex;justify-content:center;gap:34px;margin:16px 0 0}dt{font-size:14px;font-weight:500}dd{margin:0;font:400 25px/1.150 Shrikhand,Georgia,serif}
+dl{display:flex;justify-content:center;gap:26px;margin:16px 0 0}dt{font-size:14px;font-weight:500}dd{margin:0;white-space:nowrap;font:400 25px/1.150 Shrikhand,Georgia,serif}
 #stub{position:relative;background:var(--red);color:#fff;padding:14px 16px 16px;border-top:4px dotted var(--cream)}
 #stub b{font:400 40px/1 Shrikhand,Georgia,serif;font-variant-numeric:tabular-nums}
 #stub p{margin:4px 0 0;font-size:14px}
@@ -148,9 +148,9 @@ dl{display:flex;justify-content:center;gap:34px;margin:16px 0 0}dt{font-size:14p
       <h2>Gavekort til</h2>
       <strong>Claude Max</strong>
       <p class="y">i et helt år</p>
-      <dl><div><dt>Til</dt><dd>Marcus</dd></div><div><dt>Fra</dt><dd>Nik</dd></div></dl>
+      <dl><div><dt>Til</dt><dd>Marcus</dd></div><div><dt>Fra</dt><dd>Mor &amp; Far</dd></div></dl>
     </div>
-    <div id="stub"><b><span id="n">365</span> dage</b><p>Personligt gavebevis – indløses hos Nik</p></div>
+    <div id="stub"><b><span id="n">365</span> dage</b><p>Personligt gavebevis – indløses hos Mor &amp; Far</p></div>
     <i id="shine"></i>
   </article>
   <button id="again" type="button">Pak den ind igen</button>
@@ -233,7 +233,7 @@ async function reveal(){
   joke=0;chat('Glædelig jul, Marcus!');burst(x,s.height*.3,calm?0:60,650);
   $('again').style.opacity=1;an($('shine'),[{left:'-45%'},{left:'125%'}],1100);
 }
-const jokes=['Et helt år! Jeg har allerede pudset antennen.','Jeg spiser ikke risengrød. Men jeg ved, hvem der har mandlen.','Dumme spørgsmål er også velkomne.','365 dage. Jeg har talt dem. To gange.','Nu må du gerne kramme Nik.','Glædelig jul, Marcus!'];
+const jokes=['Et helt år! Jeg har allerede pudset antennen.','Jeg spiser ikke risengrød. Men jeg ved, hvem der har mandlen.','Dumme spørgsmål er også velkomne.','365 dage. Jeg har talt dem. To gange.','Nu må du gerne kramme mor og far.','Glædelig jul, Marcus!'];
 $('bot').onclick=()=>{audio();chat(jokes[joke++%jokes.length]);tone(500,0,.14,'square',.1,900);tone(900,.12,.16,'square',.1,1300);
   an($('bot'),[{transform:'none'},{transform:'translateY(-30px) rotate(7deg)'},{transform:'none'}],420);
   const b=$('bot').getBoundingClientRect(),s=$('stage').getBoundingClientRect();if(!calm)burst(b.left-s.left+b.width/2,b.top-s.top+b.height/2,26,520,true)};
