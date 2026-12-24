@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gave til Marcus</title>
-<meta name="claude:search" content="Et animeret julegavekort til Marcus, lavet til mobilen. Man trykker på en levende gave, der stritter imod og løber væk, før den springer op, og en robotnisse kommer ud med et personligt gavebevis. Papirklip-stil med lyserød vinterhimmel, sne, konfetti og chiptune-musik. Christmas gift card, julekort, digital gavekort.">
+<meta name="claude:search" content="Et animeret julegavekort til Marcus, lavet til mobilen. Man trykker på en levende gave, der stritter imod og løber væk, før den springer op. En robotnisse lader et gavehjul fuldt af dårlige gaver snurre, inden det personlige gavebevis kommer frem. Papirklip-stil med lyserød vinterhimmel, sne, konfetti og chiptune-musik. Christmas gift card, julekort, digital gavekort.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Shrikhand&display=swap">
@@ -93,6 +93,33 @@ h1{margin:0;font:400 clamp(44px,15vw,84px)/1.02 Shrikhand,Georgia,serif}
   </g>
 </svg>
 </button>
+
+<style>
+#wheel{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 14px 12px;visibility:hidden}
+#wheel.on{visibility:visible}
+#wheel h2{margin:0 0 20px;font:400 clamp(32px,10vw,50px)/1.05 Shrikhand,Georgia,serif}
+#hjul{position:relative;flex:none;width:min(84vw,47vh,420px);aspect-ratio:1;padding:0;border-radius:50%}
+#disc{width:100%;height:100%;will-change:transform}
+#disc *,#talk svg *{transform-box:view-box}
+#hjul.go{animation:pulse .7s infinite alternate ease-in-out}
+@keyframes pulse{to{transform:scale(1.035)}}
+#pil{position:absolute;left:50%;top:-15px;width:38px;margin-left:-19px;transform-origin:50% 20%;z-index:2}
+#wheel #row{width:min(100%,440px);height:auto;margin:10px 0 0}
+#wheel #bot svg{height:min(21vh,165px)}
+#wheel #talk{flex:1;min-height:92px;margin:0 0 6px 10px;display:flex;align-items:center;gap:12px;font-size:17px}
+#talk svg{flex:none;width:54px;height:54px}
+#talk b{display:block;font:400 20px/1.1 Shrikhand,Georgia,serif;color:var(--red);margin-bottom:3px}
+#talk small{display:block;font-size:15px;font-weight:700;line-height:1.25}
+@media(max-width:350px){#wheel #talk{gap:8px}#talk svg{width:40px;height:40px}#talk b{font-size:17px}#talk small{font-size:14px}}
+@media(max-height:560px){#wheel h2{font-size:28px;margin-bottom:16px}}
+</style>
+<section id="wheel">
+  <h2>Gavehjulet</h2>
+  <button id="hjul" type="button" aria-label="Drej gavehjulet">
+    <svg id="disc" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+    <svg id="pil" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45L4 17a16 16 0 1 1 30 0z" fill="#560d22"/><circle cx="19" cy="15" r="7" fill="#ffd23f"/></svg>
+  </button>
+</section>
 
 <style>
 #end{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 18px 18px;visibility:hidden}
@@ -211,19 +238,88 @@ const acts=[
   async()=>{const lines=['Tænker …','Tæller pebernødder …','Spørger nissen om lov …','Åh nej, den sprin–'];
     for(let i=0;i<4;i++){speak(lines[i]);const a=3+i*4;tone(110*(i+1),0,.85,'sawtooth',.05,150*(i+1.4));
       await an(gift,Array.from({length:13},(_,k)=>({transform:k%12?`translateX(${k%2?a:-a}px) rotate(${k%2?a/3:-a/3}deg) scale(${1+i*.04+k*.003})`:`scale(${1+i*.04})`})),i<3?950:700,{easing:'linear'});if(calm)await wait(900)}
-    await reveal()}
+    await openBox();await wheelShow();await reveal()}
 ];
 gift.onclick=async()=>{if(busy||step>2)return;audio();busy=true;gift.classList.remove('idle');
   $('hint').textContent=['Den er vist kilden. Prøv igen','En gang til – nu har du den!','Hold fast …'][step];
   await acts[step++]();busy=false;if(step<3){speak('');gift.classList.add('idle')}};
 const count=()=>new Promise(r=>{const t0=performance.now(),f=t=>{const k=Math.min(Math.max((t-t0)/1700,0),1);$('n').textContent=Math.max(1,Math.round(365*(1-(1-k)**3)));k<1&&!calm?requestAnimationFrame(f):($('n').textContent=365,r())};requestAnimationFrame(f)});
 const chat=s=>{$('talk').textContent=s;an($('talk'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.06)',offset:.7},{opacity:1,transform:'none'}],320,{fill:'forwards'})};
-async function reveal(){
+async function openBox(){
   speak('');boom();navigator.vibrate?.(80);
   const g=gift.getBoundingClientRect(),s=$('stage').getBoundingClientRect(),x=g.left-s.left+g.width/2,y=g.top-s.top+g.height*.4;
   an($('flash'),[{opacity:.95},{opacity:0}],500);burst(x,y,calm?0:170,1050);
   $('top').style.opacity=0;$('eyes').style.opacity=0;
-  an($('lid'),[{transform:'none'},{transform:'translate(150px,-620px) rotate(540deg)'}],1300,{fill:'forwards',easing:'cubic-bezier(.1,.7,.5,1)'});
+  an($('lid'),[{transform:'none'},{opacity:1,offset:.5},{transform:'translate(150px,-620px) rotate(540deg)',opacity:0}],900,{fill:'forwards',easing:'cubic-bezier(.1,.7,.5,1)'});
+  await wait(900);
+}
+
+// Gavehjulet. Felt 0 er den rigtige gave; hjulet passerer felterne i faldende orden
+const gifts=[
+ ['Hemmelig gave','Den vil du gerne have. Tro mig.','<text y="11" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="31" fill="#d3122f">?</text>'],
+ ['Opvask i et helt år','Handsker medfølger ikke.','<circle r="13" fill="#8fd6e8"/><circle r="8" fill="#fff"/><g fill="#fff" stroke="#4aa6bd"><circle cx="10" cy="-10" r="4"/><circle cx="-11" cy="9" r="3.500"/><circle cx="13" cy="-2" r="2.500"/></g>'],
+ ['En halv agurk','Naboen fik den gode halvdel.','<g transform="rotate(-35)"><path d="M-14-7H6V7H-14q-3-7 0-14z" fill="#0f5b4a"/><path d="M-10-3H4M-11 2H4" stroke="#2f8a6c" stroke-width="1.500"/><ellipse cx="7" rx="4.500" ry="7.500" fill="#cfe8a6"/><g fill="#7da84f"><circle cx="7" cy="-3" r="1"/><circle cx="8" r="1"/><circle cx="6.500" cy="3" r="1"/></g></g>'],
+ ['Karaoke med mor','Hun har øvet sig. I bilen.','<g transform="rotate(38)"><path d="M-4-3h8L2 15h-4z" fill="#560d22"/><circle cy="-7" r="7.500" fill="#7b8794"/><path d="M-7-9H7M-7-5H7M-3-14v13M3-14v13" stroke="#dfe6ea"/><path d="M-7.500-3h15v3h-15z" fill="#ffd23f"/></g>'],
+ ['Wifi i kælderen','Én streg. På gode dage.','<g fill="none" stroke-width="3.500" stroke-linecap="round"><path d="M-13-4Q0-16 13-4M-8 2Q0-5 8 2" stroke="#d9c9b5"/></g><circle cy="8" r="3.500" fill="#d3122f"/>'],
+ ['5 kg rosenkål','De er allerede kogt. I tirsdags.','<circle cy="1" r="12.500" fill="#5d9a45"/><path d="M0 13Q-13 5-7-10 3-6 0 13z" fill="#8cc063"/><path d="M0 13Q13 5 7-10-3-6 0 13z" fill="#76b04f"/><path d="M0 13V-7M0 4l-5-6M0 4l5-6" stroke="#dcefc0" stroke-width="1.400" fill="none"/>'],
+ ['Byggemarked med far','Hele lørdagen. Han skal bare se på skruer.','<g transform="rotate(35)"><path d="M-8-14H8v5L3-6h-6l-5-3z" fill="#7b8794"/><path d="M-3-6h6V8L0 15-3 8z" fill="#aab6bf"/><path d="M-4.500-2l9-2.500M-4.500 2.500l9-2.500M-4.500 7l9-2.500" stroke="#560d22" stroke-width="1.800"/></g>'],
+ ['Én brugt sok','Den venstre. Vi leder stadig.','<path d="M-6-14H5V0l8 6q4 5-1 8-4 2-8-1L-6 4z" fill="#d3122f"/><path d="M-6-14H5v5H-6z" fill="#ffd23f"/><circle cx="8" cy="9" r="3" fill="#ffd9c7"/><path d="M-6-4H5" stroke="#fff" stroke-width="2"/>'],
+ ['Fars gamle tandbørste','Næsten som ny. Næsten.','<g transform="rotate(-40)"><rect x="-15" y="-2" width="30" height="5" rx="2.500" fill="#ff6f7f"/><path d="M4-2v-7M7-2l-1-7M10-2l2-7M13-2l3-5" stroke="#4aa6bd" stroke-width="2" stroke-linecap="round"/></g>'],
+ ['Kalenderlys fra 2019','Der er kun den 24. tilbage.','<path d="M-6 0H6v13H-6z" fill="#d3122f"/><path d="M-6 0q3 5 5 1 3 5 7-1v3H-6z" fill="#fff"/><path d="M0 0v-4" stroke="#560d22" stroke-width="1.600"/><path d="M0-15q7 7 0 11-7-4 0-11z" fill="#eda81c"/><path d="M-12 13h24" stroke="#560d22" stroke-width="3" stroke-linecap="round"/>']];
+const fills=['#ffd23f','#d3122f','#ff9fae','#0f5b4a','#8fd6e8','#d3122f','#ffb35c','#0f5b4a','#ff9fae','#8fd6e8'];
+const pol=(r,a)=>`${(r*Math.sin(a*Math.PI/180)).toFixed(2)} ${(-r*Math.cos(a*Math.PI/180)).toFixed(2)}`;
+$('disc').innerHTML=`<circle r="107" fill="#560d22"/>`+gifts.map((g,i)=>`<path id="s${i}" d="M0 0L${pol(99,i*36-18)}A99 99 0 0 1 ${pol(99,i*36+18)}z" fill="${fills[i]}"/>`).join('')
+  +gifts.map((g,i)=>`<g transform="rotate(${i*36}) translate(0 -70)"><circle r="19" fill="#fff6e3"/>${g[2]}</g><circle r="3.600" transform="rotate(${i*36+18}) translate(0 -102)" fill="#ffd23f"/>`).join('')
+  +`<circle r="24" fill="#560d22"/><circle r="19" fill="#ffd23f"/><path d="M0-14L3.500-5 13-4.300 5.700 2 8 11.300 0 6.200-8 11.300-5.700 2-13-4.300-3.500-5z" fill="#d3122f"/>`;
+let A=0,at=-1,flick=0,wheeling=false;
+const icon=i=>`<svg viewBox="-19 -19 38 38" aria-hidden="true">${gifts[i][2]}</svg>`;
+const turn=a=>{A=a;$('disc').style.transform=`rotate(${a}deg)`;const i=Math.floor((((-a%360)+360)%360+18)/36)%10;
+  if(i!=at){at=i;flick=1;tone(i?1150:1700,0,.035,'square',.09);$('talk').innerHTML=`${icon(i)}<span><b>${gifts[i][0]}</b><small>${gifts[i][1]}</small></span>`}
+  flick*=.86;$('pil').style.transform=`rotate(${-24*flick}deg)`};
+// Hvert felt får sin egen tid: lynhurtigt først, så langsomt, at man kan nå at læse gaverne
+const spin=async to=>{at=-1;$('talk').getAnimations().forEach(a=>a.cancel());$('talk').style.opacity=1;
+  if(calm){for(let i=6;i>=0;i--){turn(to-i*36);await wait(1100)}return}
+  const k=[];let p=to,d=1.5;k.unshift([p-36,p,2.8]);p-=36;while(p>A+.01){const q=Math.max(A,p-36);k.unshift([q,p,Math.max(d,.048)*(p-q)/36]);d/=1.2;p=q}
+  await new Promise(done=>{let j=0,t0=performance.now(),last=k.length-1;const f=t=>{let u=(t-t0)/1000;while(j<last&&u>k[j][2]){u-=k[j][2];t0+=k[j][2]*1000;j++}
+    let v=Math.min(Math.max(u/k[j][2],0),1);if(j==last){if(v>=1){turn(to);return done()}v=1-(1-v)**2}turn(k[j][0]+(k[j][1]-k[j][0])*v);requestAnimationFrame(f)};requestAnimationFrame(f)})};
+const sad=()=>[[311,0,.3],[294,.32,.3],[277,.64,.3],[262,.96,1.1]].forEach(([f,t,l])=>tone(f,t,l,'sawtooth',.1,f*.94));
+const press=()=>new Promise(r=>{$('hjul').classList.add('go');$('hjul').onclick=()=>{$('hjul').onclick=null;$('hjul').classList.remove('go');audio();r()}});
+const line=async(s,ms)=>{chat(s);tone(420,0,.07,'square',.06,620);await wait(ms)};
+async function wheelShow(){
+  wheeling=true;turn(-180);$('talk').textContent='';$('talk').style.opacity=0;$('bot').style.opacity=0;
+  $('wheel').append($('row'));$('wheel').classList.add('on');
+  an(gift,[{transform:'none',opacity:1},{opacity:1,offset:.7},{transform:'translateY(80vh)',opacity:0}],700,{fill:'forwards',easing:'ease-in'});
+  an($('wheel').querySelector('h2'),[{transform:'translateY(-120px)'},{transform:'none'}],700);
+  await an($('hjul'),[{transform:'translateY(60vh) scale(.05) rotate(-500deg)'},{transform:'scale(1.08) rotate(8deg)',offset:.75},{transform:'none'}],1200);
+  $('bot').style.opacity=1;tone(700,0,.5,'square',.08,180);
+  await an($('bot'),[{transform:'translateY(-100vh) rotate(-30deg)'},{transform:'none',offset:.65,easing:'ease-out'},{transform:'translateY(-20px)',offset:.82,easing:'ease-in'},{transform:'none'}],850,{easing:'ease-in'});
+  await line('Stop en halv! Så let slipper du ikke.',2300);
+  chat('Gavehjulet bestemmer, hvad du får. Tryk på det!');
+  await press();await spin(1800-207);sad();await wait(2600);
+  await line('Tillykke! Far har allerede fundet bilnøglerne.',2900);
+  await line('… Ej, okay. Du får ét forsøg mere.',1500);
+  chat('Tryk på hjulet igen. Og tænk på noget pænt.');
+  await press();await spin(3600-20);sad();await wait(2600);
+  await line('Av. Hjulet har talt. Hvor er opvaskebørsten?',2700);
+  await line('Hov, Marcus! Se lige derovre!',1500);
+  // Nissen snyder: hopper op og sparker hjulet over på det rigtige felt
+  const b=$('bot').getBoundingClientRect(),w=$('hjul').getBoundingClientRect(),dx=w.left+w.width*.2-b.left-b.width/2,dy=w.top+w.height*.72-b.top-b.height/2;
+  const jump=an($('bot'),[{transform:'none'},{transform:'scale(1.12,.82)',offset:.22},{transform:`translate(${dx}px,${dy}px) rotate(-50deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(-32deg)`,offset:.6},{transform:'none'}],1300,{easing:'ease-in-out'});
+  tone(240,.25,.35,'square',.1,800);await wait(calm?50:660);
+  tone(130,0,.25,'sine',.5,50);burst(w.left+w.width*.2,w.top+w.height*.7,calm?0:24,420,true);
+  const a0=A,t0=performance.now();await new Promise(done=>{const f=t=>{const v=Math.min(Math.max((t-t0)/(calm?1:1100),0),1),e=1-(1-v)**3;turn(a0+20*e+Math.sin(v*Math.PI*3)*3*(1-v));v<1?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
+  await jump;[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.22,'square',.1));
+  if(!calm)$('s0').animate([{fill:'#ffd23f'},{fill:'#ffffff'}],{duration:180,iterations:26,direction:'alternate'});
+  await line('Hovsa! Det var vist vinden.',2300);
+  chat('Din rigtige gave er …');for(let i=0;i<34;i++)tone(150+i*3,i*.055,.05,'triangle',.05+i*.007);
+  await wait(1950);wheeling=false;
+}
+async function reveal(){
+  boom();navigator.vibrate?.(80);
+  const w=$('hjul').getBoundingClientRect(),s=$('stage').getBoundingClientRect(),x=w.left-s.left+w.width/2,y=w.top-s.top+w.height/2;
+  an($('flash'),[{opacity:.95},{opacity:0}],500);burst(x,y,calm?0:190,1050);
+  $('talk').getAnimations().forEach(a=>a.cancel());$('talk').textContent='';$('talk').style.opacity=0;
+  $('wheel').classList.remove('on');$('end').prepend($('row'));
   $('n').textContent=1;$('end').classList.add('on');$('bot').style.opacity=0;$('again').style.opacity=0;
   const c=$('card').getBoundingClientRect(),dy=y-(c.top-s.top+c.height/2);
   music();
@@ -233,12 +329,12 @@ async function reveal(){
   joke=0;chat('Glædelig jul, Marcus!');burst(x,s.height*.3,calm?0:60,650);
   $('again').style.opacity=1;an($('shine'),[{left:'-45%'},{left:'125%'}],1100);
 }
-const jokes=['Et helt år! Jeg har allerede pudset antennen.','Jeg spiser ikke risengrød. Men jeg ved, hvem der har mandlen.','Dumme spørgsmål er også velkomne.','365 dage. Jeg har talt dem. To gange.','Nu må du gerne kramme mor og far.','Glædelig jul, Marcus!'];
-$('bot').onclick=()=>{audio();chat(jokes[joke++%jokes.length]);tone(500,0,.14,'square',.1,900);tone(900,.12,.16,'square',.1,1300);
+const jokes=['Et helt år! Jeg har allerede pudset antennen.','Jeg spiser ikke risengrød. Men jeg ved, hvem der har mandlen.','Dumme spørgsmål er også velkomne.','365 dage. Jeg har talt dem. To gange.','Nu må du gerne kramme mor og far.','Opvasken? Den må vi hellere tage sammen.','Jeg rørte IKKE ved det hjul.','Glædelig jul, Marcus!'];
+$('bot').onclick=()=>{if(wheeling)return;audio();chat(jokes[joke++%jokes.length]);tone(500,0,.14,'square',.1,900);tone(900,.12,.16,'square',.1,1300);
   an($('bot'),[{transform:'none'},{transform:'translateY(-30px) rotate(7deg)'},{transform:'none'}],420);
   const b=$('bot').getBoundingClientRect(),s=$('stage').getBoundingClientRect();if(!calm)burst(b.left-s.left+b.width/2,b.top-s.top+b.height/2,26,520,true)};
 $('card').onclick=e=>{if(!calm){const s=$('stage').getBoundingClientRect();burst(e.clientX-s.left,e.clientY-s.top,40,600)}};
-$('again').onclick=()=>{if(busy)return;hush();bits=[];$('end').classList.remove('on');$('talk').getAnimations().forEach(a=>a.cancel());$('lid').getAnimations().forEach(a=>{if(!a.animationName)a.cancel()});$('eyes').style.opacity=1;$('top').style.opacity=1;$('hint').textContent='Tryk på gaven – den har glemt alt';step=0;gift.classList.add('idle')};
+$('again').onclick=()=>{if(busy)return;hush();bits=[];$('end').classList.remove('on');$('talk').getAnimations().forEach(a=>a.cancel());$('lid').getAnimations().forEach(a=>{if(!a.animationName)a.cancel()});gift.getAnimations().forEach(a=>a.cancel());$('eyes').style.opacity=1;$('top').style.opacity=1;$('hint').textContent='Tryk på gaven – den har glemt alt';step=0;gift.classList.add('idle')};
 }
 </script>
 </body>
