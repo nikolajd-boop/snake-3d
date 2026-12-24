@@ -1,0 +1,11 @@
+{
+  "name": "snake-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "node scripts/export-glb.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}
