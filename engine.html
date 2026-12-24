@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>V8-motor i dele</title>
+<meta name="claude:search" content="En interaktiv 3D-model af en V8-forbrændingsmotor med to turboer på petroleumsfarvet baggrund. Træk i skyderen for at skille motoren ad, start den i langsom gengivelse, se gennem støbegodset, og klik på en del for at læse, hvad den gør. Exploded view, engine cutaway, engine viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f4a50;--deep:#0a363b;--ink:#f6f1e4;--hot:#ff6a4d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{position:relative;z-index:2;pointer-events:none;padding:18px max(3vw,16px) 0}
+h1{margin:0;font:700 clamp(34px,5vw,50px)/1.05 "Barlow Condensed",Impact,sans-serif}
+p{margin:4px 0 0}
+#stage{position:relative}
+#note{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px;z-index:2}
+#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;fill:var(--ink);stroke:var(--ink)}
+#lines path{fill:none;stroke-width:1;opacity:.55}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:1}
+#labels button{position:absolute;left:0;top:0;height:26px;padding:0 9px;border:0;border-radius:13px;background:var(--ink);color:#0a2f34;font:600 14px/26px Barlow,sans-serif;white-space:nowrap;pointer-events:auto;cursor:pointer;visibility:hidden}
+#labels button[aria-pressed=true]{background:var(--hot)}
+#card{position:absolute;right:max(3vw,16px);top:0;width:min(290px,calc(100vw - 32px));background:var(--deep);padding:14px 16px 16px;border-radius:10px;z-index:3}
+#card h2{margin:0 44px 0 0;font:700 26px/1.1 "Barlow Condensed",Impact,sans-serif}
+#card button{margin-top:12px}
+#card #close{position:absolute;right:6px;top:4px;margin:0;border:0;width:44px;padding:0;font-size:24px}
+[hidden]{display:none!important}
+footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:10px max(3vw,16px) 16px}
+footer>div{display:flex;flex-wrap:wrap;gap:6px}
+button,select{font:inherit;color:inherit;height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+label{display:flex;gap:10px;align-items:center}
+input{accent-color:var(--hot);height:44px;width:90px}
+#big{flex:1 1 200px;font-weight:600}
+#big input{flex:1}
+#gas{position:absolute;left:max(3vw,16px);bottom:100%;display:flex;flex-wrap:wrap;gap:4px 16px;margin:0}
+#gas b{font-weight:500}
+#gas b::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:6px}
+@media(max-width:600px){#card{top:auto;bottom:0}footer{gap:6px 14px}button,select{padding:0 11px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><h1>V8-motor med to turboer</h1><p>Træk for at dreje, og klik på en del</p></header>
+<div id="stage">
+  <div id="note" role="status">Bygger motoren…</div>
+  <section id="card" aria-live="polite" hidden><h2 id="name"></h2><p id="text"></p><button id="close" aria-label="Luk">×</button><button id="solo" aria-pressed="false">Vis kun denne</button></section>
+</div>
+<svg id="lines" aria-hidden="true"></svg><div id="labels"></div>
+<footer>
+  <label id="big" for="explode">Skil ad <input id="explode" type="range" min="0" max="100" value="0"></label>
+  <div>
+    <button id="run" aria-pressed="true">Kør</button>
+    <button id="xray" aria-pressed="false">Gennemsigtig</button>
+    <button id="names" aria-pressed="true">Navne</button>
+  </div>
+  <label for="speed">Fart <input id="speed" type="range" min="5" max="200" value="40"></label>
+  <select id="pick" style="width:150px" aria-label="Find en del"><option value="">Find en del</option></select>
+  <button id="reset">Nulstil</button>
+  <p id="gas" hidden><b style="--c:#4fb4ff">Indsugning</b><b style="--c:#b59bff">Kompression</b><b style="--c:#ff7a1f">Forbrænding</b><b style="--c:#a9a39a">Udstødning</b></p>
+</footer>
+<script type="module">
+const $ = id => document.getElementById(id);
+try {
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const { createEngine } = await import('./src/engine.js');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = $('stage');
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', '3D-model af en V8-motor. Piletasterne drejer den.');
+  stage.append(canvas);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.03).texture;
+  scene.environmentIntensity = 0.75;
+  const sun = new THREE.DirectionalLight(0xfff4e2, 2.4);
+  sun.position.set(1.2, 3, 2.2);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.003;
+  const engine = createEngine(), U = engine.userData;
+  scene.add(sun, engine);
+
+  // ----- Looks: normal, see-through, highlighted -----
+  const CAST = new Set(['block', 'heads', 'covers', 'frontcover', 'pan', 'intake', 'headers', 'turbo', 'chargepipes', 'gaskets', 'throttle']);
+  const meshes = [];
+  for (const key in U.parts) for (const { node } of U.parts[key].groups) node.traverse(o => { if (o.isMesh) { o.userData.key = key; o.userData.base = o.material; meshes.push(o); } });
+  const variants = new Map();
+  const variant = (m, kind) => {
+    const id = m.uuid + kind;
+    if (!variants.has(id)) {
+      const c = m.clone();
+      if (kind === 'ghost') Object.assign(c, { transparent: true, opacity: 0.13, depthWrite: false });
+      else { c.emissive.set(0xff3a14); c.emissiveIntensity = 0.42; }
+      variants.set(id, c);
+    }
+    return variants.get(id);
+  };
+  let chosen = null, solo = false, xray = false;
+  function dress() {
+    for (const o of meshes) {
+      const { key, base } = o.userData, ghost = xray && CAST.has(key) && key !== chosen;
+      o.visible = !solo || key === chosen;
+      o.material = key === chosen && !solo ? variant(base, 'lit') : ghost ? variant(base, 'ghost') : base;
+      o.castShadow = !ghost;
+    }
+    $('gas').hidden = !xray;
+  }
+
+  // ----- Coloured gas in the cylinders -----
+  const COLORS = [0xff7a1f, 0xa9a39a, 0x4fb4ff, 0xb59bff].map(c => new THREE.Color(c));
+  const gasGeo = new THREE.CylinderGeometry(U.bore - 1, U.bore - 1, 1, 32).translate(0, 0.5, 0);
+  const gas = U.cylinders.map(c => {
+    const f = new THREE.Group(), m = new THREE.Mesh(gasGeo, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.55, depthWrite: false }));
+    f.rotation.z = c.bank; m.position.z = c.z; f.add(m); engine.add(f);
+    return { c, m };
+  });
+  function tintGas(phi) {
+    const on = xray && explode < 0.01 && !solo;
+    for (const { c, m } of gas) {
+      m.visible = on;
+      if (!on) continue;
+      const s = c.state(phi);
+      m.position.y = s.crown; m.scale.y = Math.max(1, c.deck - s.crown);
+      m.material.color.copy(COLORS[s.stroke]);
+      m.material.opacity = s.stroke ? 0.5 : 0.95 - s.angle / 400;
+    }
+  }
+
+  // ----- Labels -----
+  engine.updateMatrixWorld(true);
+  const tags = Object.values(U.parts).map((p, i) => {
+    const b = document.createElement('button');
+    b.textContent = p.name; b.tabIndex = -1; b.onclick = () => choose(p.key);
+    $('labels').append(b);
+    // Parts found on both banks take turns pointing left and right
+    const node = p.groups[i % p.groups.length].node, box = new THREE.Box3().setFromObject(node), at = engine.worldToLocal(box.getCenter(new THREE.Vector3()));
+    const o = document.createElement('option'); o.value = p.key; o.textContent = p.name;
+    return { p, b, o, node, at, w: 0 };
+  });
+  $('pick').append(...tags.map(t => t.o).sort((a, b) => a.text.localeCompare(b.text, 'da')));
+  // Names stand in a column on each side, with a line to the part.
+  const wide = () => innerWidth >= 700;
+  const naming = () => $('names').getAttribute('aria-pressed') === 'true' && want > 0.35 && !solo;
+  const v = new THREE.Vector3();
+  function placeLabels() {
+    const show = naming() && explode > 0.35, r = stage.getBoundingClientRect(), W = innerWidth, sides = [[], []];
+    let lines = '';
+    for (const t of tags) {
+      const on = show && (wide() || t.p.key === chosen);
+      t.b.style.visibility = on ? 'visible' : 'hidden';
+      if (!on) continue;
+      t.w ||= t.b.offsetWidth;
+      engine.localToWorld(v.copy(t.at).add(t.node.position)).project(camera);
+      t.x = (v.x + 1) / 2 * W; t.y = (1 - v.y) / 2 * innerHeight;
+      sides[t.x < W / 2 ? 0 : 1].push(t);
+    }
+    const room = Math.floor(r.height / 27);
+    sides.forEach((q, i) => {
+      q.sort((a, b) => Math.abs(b.x - W / 2) - Math.abs(a.x - W / 2));
+      if (!i && q.length > room) sides[1].push(...q.splice(room));
+      if (i) while (q.length > room && sides[0].length < room) { const t = q.pop(); sides[0].push(t); }
+    });
+    sides.forEach((q, i) => {
+      q.sort((a, b) => a.y - b.y);
+      const gap = Math.min(30, r.height / Math.max(1, q.length));
+      const ys = q.map(t => t.y - 13);
+      for (let k = 0; k < q.length; k++) ys[k] = Math.max(ys[k], k ? ys[k - 1] + gap : r.top + 2);
+      for (let k = q.length - 1; k >= 0; k--) ys[k] = Math.min(ys[k], k < q.length - 1 ? ys[k + 1] - gap : r.bottom - 28);
+      q.forEach((t, k) => {
+        const x = i ? W - 16 - t.w : 16, e = i ? x : x + t.w;
+        t.b.style.transform = `translate(${x}px,${ys[k]}px)`;
+        lines += `<path d="M${e} ${ys[k] + 13}H${e + (i ? -12 : 12)}L${t.x} ${t.y}"/><circle cx="${t.x}" cy="${t.y}" r="3"/>`;
+      });
+    });
+    if (lines !== drawn) $('lines').innerHTML = drawn = lines;
+  }
+  let drawn = '';
+
+  // ----- Camera -----
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 40);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.minDistance = 0.3; controls.maxDistance = 14;
+  let dir = new THREE.Vector3(0.72, 0.38, 1).normalize(), framed = true, zoom = 1;
+  const mid = new THREE.Vector3(), corner = new THREE.Vector3();
+  // Distance and centre that fit the visible parts from the current direction.
+  function frame(ease) {
+    if (!framed) return;
+    camera.position.copy(controls.target).add(dir); camera.lookAt(controls.target); camera.updateMatrixWorld();
+    const inv = camera.quaternion.clone().invert(), t = Math.tan(camera.fov / 2 * Math.PI / 180);
+    const lim = [Infinity, -Infinity, Infinity, -Infinity], pts = [];
+    for (const b of bounds) {
+      if (solo && b.key !== chosen) continue;
+      for (let i = 0; i < 8; i++) {
+        corner.set(i & 1 ? b.box.max.x : b.box.min.x, i & 2 ? b.box.max.y : b.box.min.y, i & 4 ? b.box.max.z : b.box.min.z).addScaledVector(b.node.position, 0.001).applyQuaternion(inv);
+        lim[0] = Math.min(lim[0], corner.x); lim[1] = Math.max(lim[1], corner.x); lim[2] = Math.min(lim[2], corner.y); lim[3] = Math.max(lim[3], corner.y); pts.push(corner.clone());
+      }
+    }
+    mid.set((lim[0] + lim[1]) / 2, (lim[2] + lim[3]) / 2, 0);
+    const side = t * camera.aspect * (naming() && wide() ? 1 - 330 / stage.clientWidth : 1);
+    const need = Math.max(...pts.map(p => p.z + Math.max(Math.abs(p.x - mid.x) / side, Math.abs(p.y - mid.y) / t)));
+    mid.applyQuaternion(camera.quaternion);
+    controls.target.lerp(mid, ease); zoom += (need * 1.03 - zoom) * ease;
+    camera.position.copy(controls.target).addScaledVector(dir, zoom);
+  }
+  const bounds = Object.values(U.parts).flatMap(p => p.groups.map(({ node }) => ({ key: p.key, node, box: new THREE.Box3().setFromObject(node, true) })));
+  controls.addEventListener('start', () => { framed = false; });
+  $('reset').onclick = () => { dir.set(0.72, 0.38, 1).normalize(); framed = true; choose(null); };
+
+  // ----- Controls -----
+  function choose(key) {
+    chosen = key || null; solo = solo && !!key;
+    $('card').hidden = !chosen; $('pick').value = chosen || '';
+    if (chosen) { const p = U.parts[chosen]; $('name').textContent = p.count > 1 ? `${p.name}, ${p.count} stk.` : p.name; $('text').textContent = p.text; }
+    $('solo').setAttribute('aria-pressed', solo);
+    for (const t of tags) t.b.setAttribute('aria-pressed', t.p.key === chosen);
+    if (solo) look();
+    dress();
+  }
+  const look = () => { dir.copy(camera.position).sub(controls.target).normalize(); framed = true; };
+  $('solo').onclick = () => { solo = !solo; look(); choose(chosen); };
+  $('close').onclick = () => { if (solo) look(); choose(null); };
+  $('pick').onchange = e => choose(e.target.value);
+  const flip = (id, f) => { $(id).onclick = () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); f(on); }; };
+  let running = !calm, phi = 0.6, explode = 0, want = 0, speed = 40;
+  $('run').setAttribute('aria-pressed', running);
+  flip('run', on => { running = on; });
+  flip('xray', on => { xray = on; dress(); });
+  flip('names', () => {});
+  $('explode').oninput = e => { want = e.target.value / 100; };
+  $('speed').oninput = e => { speed = +e.target.value; };
+
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+  let down = null;
+  canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  canvas.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    ray.setFromCamera(mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
+    for (const o of meshes) if (o.isInstancedMesh) o.computeBoundingSphere();
+    const hit = ray.intersectObjects(meshes.filter(o => o.visible && !(xray && CAST.has(o.userData.key))), false)[0];
+    choose(hit ? hit.object.userData.key : solo ? chosen : null);
+  });
+  canvas.onkeydown = e => {
+    const d = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key];
+    if (!d) return;
+    e.preventDefault(); framed = false;
+    const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    s.theta += d[0]; s.phi = THREE.MathUtils.clamp(s.phi + d[1], 0.05, 3.09);
+    camera.position.setFromSpherical(s).add(controls.target);
+  };
+
+  const fit = new ResizeObserver(() => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = w / h;
+    camera.setViewOffset(w, h, 0, -stage.offsetTop, innerWidth, innerHeight);
+    frame(1);
+  });
+  fit.observe(stage);
+
+  const clock = new THREE.Clock();
+  let shadowAt = -1;
+  U.run(phi);
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (running) U.run(phi += dt * speed / 60 * Math.PI * 2);
+    if (explode !== want) {
+      explode += (want - explode) * (calm ? 1 : 1 - Math.exp(-dt * 9));
+      if (Math.abs(want - explode) < 0.001) explode = want;
+      U.explode(explode);
+    }
+    if (Math.abs(explode - shadowAt) > 0.02 || shadowAt < 0) {
+      shadowAt = explode;
+      const s = 0.65 + explode * 1.1;
+      Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 0.5, far: 8 });
+      sun.shadow.camera.updateProjectionMatrix();
+    }
+    frame(calm ? 1 : 1 - Math.exp(-dt * 8));
+    controls.update();
+    tintGas(phi);
+    renderer.render(scene, camera);
+    placeLabels();
+  });
+  $('note').hidden = true;
+} catch (e) {
+  console.error(e);
+  $('note').textContent = '3D-visningen kunne ikke starte. Siden kræver WebGL og forbindelse til at hente Three.js.';
+}
+</script>
+</body>
+</html>
